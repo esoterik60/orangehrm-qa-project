@@ -1,0 +1,12 @@
+* text=auto
+
+# Maven wrapper script must keep LF so it runs on macOS and Linux
+mvnw text eol=lf
+mvnw.cmd text eol=crlf
+
+# Manual test documents and screenshots are binary
+*.docx binary
+*.xlsx binary
+*.png binary
+*.jpg binary
+*.pdf binary
