@@ -187,9 +187,12 @@ its error message.
 Run without the known-defect tests (`./mvnw test -DexcludedGroups=known-defect`) from a fresh clone: 71 tests,
 0 failures, 0 skipped, BUILD SUCCESS, Maven total time 13 min 2 s (21.12.2026).
 
-GitHub Actions: `.github/workflows/ci.yml` runs `./mvnw test -DexcludedGroups=known-defect` on every push
-(Ubuntu runner, Java 17, headless Chrome) and uploads the Surefire report as an artifact. Because the demo is a
-shared public site, a run can fail when other visitors change its data during the run; re-run the job in that case.
+GitHub Actions: `.github/workflows/ci.yml` runs `./mvnw test -DexcludedGroups=known-defect -Dtimeout=30` on every
+push (Ubuntu runner, Java 17, headless Chrome) and uploads the Surefire report as an artifact. Verified run on
+21.12.2026 (commit 006bba4): 71 tests, 0 failures, 1 skipped, BUILD SUCCESS, 14 min 35 s. TC-OHRM-036 skipped
+itself in that run because the shared demo had 50 or fewer employees at that time (one page, so paging cannot be
+checked). Because the demo is a shared public site, a run can fail when other visitors change its data during
+the run; re-run the job in that case.
 
 ### Structure
 
