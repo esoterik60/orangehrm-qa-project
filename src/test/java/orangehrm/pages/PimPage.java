@@ -137,7 +137,11 @@ public class PimPage extends BasePage {
         submitEmployee();
         waitForUrl("viewPersonalDetails");
         waitForSpinnerGone();
-        pause(800);
+        // The profile data loads after the URL changes, so wait for the name and the section title.
+        waitUntil(() -> bodyText().contains(firstName) && bodyText().contains(lastName),
+                "the new employee name on the profile page");
+        waitForBodyText("Personal Details");
+        pause(300);
         return this;
     }
 

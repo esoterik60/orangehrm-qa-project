@@ -7,7 +7,7 @@ jobs:
   test:
     name: Automated suite (without known-defect tests)
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - name: Check out the repository
         uses: actions/checkout@v4
@@ -20,7 +20,7 @@ jobs:
           cache: maven
 
       - name: Run the Selenium/TestNG suite
-        run: ./mvnw -B test -DexcludedGroups=known-defect
+        run: ./mvnw -B test -DexcludedGroups=known-defect -Dtimeout=30
 
       - name: Upload the Surefire report
         if: always()

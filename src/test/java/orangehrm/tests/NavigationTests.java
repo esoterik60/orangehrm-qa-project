@@ -60,6 +60,9 @@ public class NavigationTests extends BaseTest {
             waitUntil(() -> menu.currentUrl().contains(entry.getValue()),
                     entry.getKey() + " to open " + entry.getValue() + " but was " + menu.currentUrl());
             if (!entry.getKey().equals("Maintenance")) {
+                // The highlight renders with the new page, so wait for it before the check.
+                waitUntil(() -> menu.activeItem().equals(entry.getKey()),
+                        entry.getKey() + " to be highlighted as active, but active was '" + menu.activeItem() + "'");
                 assertTrue(menu.hasActiveItem(), entry.getKey() + " must be highlighted as active");
                 assertEquals(menu.activeItem(), entry.getKey());
             }

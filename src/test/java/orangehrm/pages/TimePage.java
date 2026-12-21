@@ -47,7 +47,10 @@ public class TimePage extends BasePage {
         }
         waitForUrl("viewTimesheet");
         waitForSpinnerGone();
-        pause(1200);
+        // The timesheet report loads after the URL changes, so wait for its heading.
+        waitForBodyText("Timesheet for");
+        waitForSpinnerGone();
+        pause(500);
         return this;
     }
 

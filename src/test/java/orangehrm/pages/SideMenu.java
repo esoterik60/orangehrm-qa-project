@@ -40,7 +40,8 @@ public class SideMenu extends BasePage {
     }
 
     public String activeItem() {
-        return text(ACTIVE_ITEM);
+        List<String> items = texts(ACTIVE_ITEM);
+        return items.isEmpty() ? "" : items.get(0);
     }
 
     public SideMenu toggle() {
