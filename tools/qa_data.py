@@ -634,13 +634,18 @@ TEST_CASES = [
        "Error 'Should be a valid date in yyyy-dd-mm format' is shown.",
        comment="The demo date format is yyyy-dd-mm (confirmed by the Date of Application default value).",
        automated="LeaveTests#tc047_invalidDateFormatIsRejected"),
-    tc("TC-OHRM-048", "Leave", "TS-OHRM-016", "Verify the Apply Leave message when the user has no leave balance",
+    tc("TC-OHRM-048", "Leave", "TS-OHRM-016",
+       "Verify the Apply Leave page state: empty state message without balance, or the apply form with balance",
        ADMIN_PRE, "Medium",
        [("Open Leave > Apply", "-",
-         "Page shows 'No Leave Types with Leave Balance' because the Admin employee has no leave entitlement")],
-       "Message 'No Leave Types with Leave Balance' is shown.",
-       comment="Data condition of the shared demo: the Admin employee has 0.00 Day(s) balance (see TC-OHRM-050).",
-       automated="LeaveTests#tc048_applyLeaveWithoutBalanceShowsMessage"),
+         "Page shows 'No Leave Types with Leave Balance', or the Apply Leave form with Leave Type, Leave Balance, "
+         "From Date, To Date and Apply")],
+       "No balance: the message 'No Leave Types with Leave Balance' is shown. With a balance: the form is shown "
+       "with 'Leave Balance 0.00 Day(s)' or the current balance.",
+       comment="Data condition of the shared demo: the Admin employee had no leave entitlement during the manual "
+               "cycle (0.00 Day(s)); the demo later showed the Apply Leave form. The automated test accepts both "
+               "states.",
+       automated="LeaveTests#tc048_applyLeavePageState"),
     tc("TC-OHRM-049", "Leave", "TS-OHRM-016", "Verify that Assign Leave blocks an empty submit with Required errors",
        ADMIN_PRE, "High",
        [("Open Leave > Assign Leave", "-", "Assign Leave form opens"),

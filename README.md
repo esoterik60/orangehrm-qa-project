@@ -89,7 +89,8 @@ resume upload, invalid Employee Name in Directory, unknown routes (404), and rol
 
 Environment conditions that are not defects: the demo publishes its own credentials (by design), SMTP is disabled
 so Forgot your password? ends with "Reset password link was not sent", and the Admin employee has no leave
-entitlement, so Apply Leave shows "No Leave Types with Leave Balance".
+entitlement during the manual cycle, so Apply Leave showed "No Leave Types with Leave Balance" (the automated test
+accepts both states: the message, or the Apply Leave form with the balance when the demo gives one).
 
 ### Testing types used
 

@@ -804,9 +804,12 @@ def build_execution(run_info):
     bullet(doc, "Forgot your password? (TC-OHRM-011): the reset form works, but the demo has SMTP disabled and "
                 "shows 'Reset password link was not sent'. The case is a pass for the form flow and the "
                 "limitation is documented.")
-    bullet(doc, "Apply Leave (TC-OHRM-048): the Admin employee has no leave entitlement, so the empty state "
-                "message 'No Leave Types with Leave Balance' is the expected result. Assign Leave covers the "
-                "leave type list and the balance display.")
+    bullet(doc, "Apply Leave (TC-OHRM-048): the Admin employee had no leave entitlement during the manual cycle, "
+                "so the empty state message 'No Leave Types with Leave Balance' was the result. The shared demo "
+                "later showed the Apply Leave form with the balance. The automated test accepts both states: the "
+                "message when there is no balance, or the form with Leave Type, Leave Balance in Day(s), From "
+                "Date and To Date when a balance exists. Assign Leave covers the leave type list and the balance "
+                "display.")
     bullet(doc, "The public demo is shared and it was reset during this cycle. The employee list first showed "
                 "99 to 115 records from other visitors (and the Admin display name changed) and later reset to "
                 "the clean seed: 4 employees, 1 system user, 0 vacancies. Tests read names, counts and records "

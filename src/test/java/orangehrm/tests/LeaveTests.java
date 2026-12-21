@@ -44,12 +44,22 @@ public class LeaveTests extends BaseTest {
         assertTrue(errors.contains("Should be a valid date in yyyy-dd-mm format"), "Errors: " + errors);
     }
 
-    @Test(description = "TC-OHRM-048 Verify the Apply Leave message when the user has no leave balance")
-    public void tc048_applyLeaveWithoutBalanceShowsMessage() {
+    @Test(description = "TC-OHRM-048 Verify the Apply Leave page state: empty state message without balance, "
+            + "or the apply form with the leave balance")
+    public void tc048_applyLeavePageState() {
+        // The shared demo gives the Admin employee a leave balance at some times and no balance at other
+        // times. Both states are correct: the empty state message, or the form with the balance.
         loginAsAdmin();
         LeavePage leave = leavePage().openApplyLeave();
-        assertTrue(leave.noLeaveTypesMessage(),
-                "The demo Admin has no leave entitlement, so the empty state message must be shown");
+        String page = leave.bodyText();
+        if (leave.noLeaveTypesMessage()) {
+            assertTrue(page.contains("No Leave Types with Leave Balance"), page);
+        } else {
+            assertTrue(page.contains("Leave Type") && page.contains("Leave Balance") && page.contains("From Date")
+                            && page.contains("To Date") && leave.hasButton("Apply"),
+                    "With a balance the Apply Leave form must be shown: " + page);
+            assertTrue(page.contains("Day(s)"), "The leave balance in Day(s) must be shown: " + page);
+        }
     }
 
     @Test(description = "TC-OHRM-049 Verify that Assign Leave blocks an empty submit with Required errors")
