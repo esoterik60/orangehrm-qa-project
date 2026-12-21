@@ -36,6 +36,14 @@ public class RecruitmentPage extends BasePage {
 
     public RecruitmentPage openVacancies() {
         goTo(VACANCIES_PATH);
+        // The vacancy list can load slowly on the shared demo (the table header came after about 10 s),
+        // so wait up to 45 s for the header or the empty state message.
+        for (int second = 0; second < 45; second++) {
+            if (!findAll(TABLE_HEADER).isEmpty() || bodyText().contains("No Records Found")) {
+                break;
+            }
+            pause(1000);
+        }
         waitForVisible(TABLE_HEADER);
         settle();
         waitUntil(() -> !findAll(TABLE_ROW).isEmpty() || bodyText().contains("No Records Found"),

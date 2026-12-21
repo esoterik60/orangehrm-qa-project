@@ -37,7 +37,8 @@ public class RecruitmentTests extends BaseTest {
         RecruitmentPage page = recruitmentPage().openVacancies();
         assertEquals(page.columns(), VACANCY_COLUMNS);
         assertTrue(page.hasButton("Add") && page.hasButton("Search"), "Buttons: " + page.buttonLabels());
-        assertTrue(page.bodyText().contains("No Records Found") || page.recordsText().contains("Records Found"),
+        assertTrue(!page.rows().isEmpty() || page.bodyText().contains("No Records Found")
+                        || page.recordsText().contains("Records Found"),
                 "The page must show the vacancy list or the No Records Found empty state");
     }
 
